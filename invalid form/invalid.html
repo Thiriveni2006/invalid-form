@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        input, select, textarea {
+            display: block;
+            margin-bottom: 10px;
+            padding: 5px;
+            width: 250px;
+        }
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<form id="myForm" onsubmit="return validateForm()">
+
+    Full Name:
+    <input type="text" id="name">
+    <span class="error" id="nameError"></span>
+
+    Profile Photo:
+    <input type="file" id="photo">
+
+    Email:
+    <input type="email" id="email">
+    <span class="error" id="emailError"></span>
+
+    Password:
+    <input type="password" id="password">
+    <span class="error" id="passError"></span>
+
+    Phone Number:
+    <input type="text" id="phone">
+    <span class="error" id="phoneError"></span>
+
+    Date of Birth:
+    <input type="date" id="dob">
+
+    Gender:
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <span class="error" id="genderError"></span>
+
+    Address:
+    <textarea id="address"></textarea>
+
+    City:
+    <input type="text" id="city">
+
+    State:
+    <input type="text" id="state">
+
+    Country:
+    <select id="country">
+        <option value="">Select</option>
+        <option>India</option>
+        <option>USA</option>
+        <option>UK</option>
+    </select>
+
+    Pincode:
+    <input type="text" id="pincode">
+    <span class="error" id="pinError"></span>
+
+    Hobbies (select at least 2):
+    <input type="checkbox" name="hobby"> Reading
+    <input type="checkbox" name="hobby"> Music
+    <input type="checkbox" name="hobby"> Sports
+    <span class="error" id="hobbyError"></span>
+
+    Skills:
+    <select multiple id="skills">
+        <option>Java</option>
+        <option>Python</option>
+        <option>HTML</option>
+    </select>
+
+    LinkedIn:
+    <input type="url" id="linkedin">
+
+    Portfolio:
+    <input type="url" id="portfolio">
+
+    About Yourself:
+    <textarea id="about"></textarea>
+
+    <br>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+
+</form>
+
+<script>
+function validateForm() {
+    let valid = true;
+
+    // Name
+    let name = document.getElementById("name").value;
+    if (name == "") {
+        document.getElementById("nameError").innerHTML = "Name required";
+        valid = false;
+    } else {
+        document.getElementById("nameError").innerHTML = "";
+    }
+
+    // Email
+    let email = document.getElementById("email").value;
+    if (!email.includes("@")) {
+        document.getElementById("emailError").innerHTML = "Invalid email";
+        valid = false;
+    } else {
+        document.getElementById("emailError").innerHTML = "";
+    }
+
+    // Password
+    let pass = document.getElementById("password").value;
+    if (pass.length < 6) {
+        document.getElementById("passError").innerHTML = "Min 6 characters";
+        valid = false;
+    } else {
+        document.getElementById("passError").innerHTML = "";
+    }
+
+    // Phone
+    let phone = document.getElementById("phone").value;
+    if (phone.length != 10 || isNaN(phone)) {
+        document.getElementById("phoneError").innerHTML = "Invalid phone";
+        valid = false;
+    } else {
+        document.getElementById("phoneError").innerHTML = "";
+    }
+
+    // Gender
+    let gender = document.getElementsByName("gender");
+    let selected = false;
+    for (let i = 0; i < gender.length; i++) {
+        if (gender[i].checked) selected = true;
+    }
+    if (!selected) {
+        document.getElementById("genderError").innerHTML = "Select gender";
+        valid = false;
+    } else {
+        document.getElementById("genderError").innerHTML = "";
+    }
+
+    // Pincode
+    let pin = document.getElementById("pincode").value;
+    if (pin.length != 6 || isNaN(pin)) {
+        document.getElementById("pinError").innerHTML = "Invalid pincode";
+        valid = false;
+    } else {
+        document.getElementById("pinError").innerHTML = "";
+    }
+
+    // Hobbies (min 2)
+    let hobbies = document.getElementsByName("hobby");
+    let count = 0;
+    for (let i = 0; i < hobbies.length; i++) {
+        if (hobbies[i].checked) count++;
+    }
+    if (count < 2) {
+        document.getElementById("hobbyError").innerHTML = "Select at least 2";
+        valid = false;
+    } else {
+        document.getElementById("hobbyError").innerHTML = "";
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
